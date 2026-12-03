@@ -1,0 +1,22 @@
+package com.biblioteca.biblioteca_digital.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class HistorialResponseDto {
+	
+	    private Integer id;
+	    private Long libroId;
+	    private String tituloLibro;
+	    private String autorLibro;
+	    private String portadaUrl;
+	    private String tipoLibro;
+	    private LocalDateTime fechaAcceso;
+
+}

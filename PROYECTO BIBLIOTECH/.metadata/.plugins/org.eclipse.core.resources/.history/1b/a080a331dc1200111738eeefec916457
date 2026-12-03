@@ -1,0 +1,85 @@
+package com.biblioteca.biblioteca_digital.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.biblioteca.biblioteca_digital.dto.FavoritoResponseDto;
+import com.biblioteca.biblioteca_digital.exception.BusinessException;
+import com.biblioteca.biblioteca_digital.exception.ResourceNotFoundException;
+import com.biblioteca.biblioteca_digital.model.Favorito;
+import com.biblioteca.biblioteca_digital.model.Libro;
+import com.biblioteca.biblioteca_digital.repository.FavoritoRepository;
+import com.biblioteca.biblioteca_digital.repository.LibroRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class FavoritoService {
+	
+	private final FavoritoRepository favoritoRepository;
+    private final LibroRepository libroRepository;
+    
+    public FavoritoResponseDto agregarFavorito(Integer usuarioId, Long libroId) {
+        // Verificar que el libro exista y esté activo
+        Libro libro = libroRepository.findByIdAndEstado(libroId, "A")
+                .orElseThrow(() -> new ResourceNotFoundException("Libro no encontrado o inactivo"));
+        
+        // Verificar si ya está en favoritos
+        if (favoritoRepository.existsByUsuarioIdAndLibroId(usuarioId, libroId)) {
+            throw new BusinessException("Este libro ya está en favoritos");
+        }
+        
+        Favorito favorito = new Favorito();
+        favorito.setUsuarioId(usuarioId);
+        favorito.setLibroId(libroId);
+        
+        Favorito saved = favoritoRepository.save(favorito);
+        return mapToDTO(saved, libro);
+    }
+    
+    public void eliminarFavorito(Integer usuarioId, Integer favoritoId) {
+        Favorito favorito = favoritoRepository.findById(favoritoId)
+                .orElseThrow(() -> new ResourceNotFoundException("Favorito no encontrado"));
+        
+        // Validar que el favorito pertenezca al usuario
+        if (!favorito.getUsuarioId().equals(usuarioId)) {
+            throw new BusinessException("No tienes permiso para eliminar este favorito");
+        }
+        
+        favoritoRepository.delete(favorito);
+    }
+    
+    public List<FavoritoResponseDto> verFavoritosUsuario(Integer usuarioId) {
+        List<Favorito> favoritos = favoritoRepository.findByUsuarioId(usuarioId);
+        
+        return favoritos.stream()
+                .map(f -> {
+                    Book libro = bookRepository.findByIdAndEstado(f.getLibroId(), "A")
+                            .orElse(null);
+                    return mapToDTO(f, libro);
+                })
+                .filter(dto -> dto.getTituloLibro() != null) // Filtrar libros eliminados
+                .collect(Collectors.toList());
+    }
+    
+    public boolean esFavorito(Integer usuarioId, Long libroId) {
+        return favoritoRepository.existsByUsuarioIdAndLibroId(usuarioId, libroId);
+    }
+    
+    private FavoritoResponseDto mapToDTO(Favorito f, Book libro) {
+        if (libro == null) {
+            return new FavoritoResponseDto(f.getId(), f.getLibroId(), null, null, null, null);
+        }
+        return new FavoritoResponseDto(
+                f.getId(),
+                f.getLibroId(),
+                libro.getTitulo(),
+                libro.getAutor(),
+                libro.getPortadaUrl(),
+                libro.getTipo() != null ? libro.getTipo().name() : null
+        );
+    }
+
+}

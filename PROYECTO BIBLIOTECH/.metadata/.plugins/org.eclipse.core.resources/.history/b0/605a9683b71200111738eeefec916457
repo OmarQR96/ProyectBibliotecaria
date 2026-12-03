@@ -1,0 +1,5 @@
+package com.biblioteca.biblioteca_digital.service;
+
+public interface SuscripcionService {
+
+}

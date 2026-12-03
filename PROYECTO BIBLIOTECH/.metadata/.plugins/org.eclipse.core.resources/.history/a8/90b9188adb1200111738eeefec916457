@@ -1,0 +1,35 @@
+package com.biblioteca.biblioteca_digital.model;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "historial_lectura")
+public class HistorialLectura {
+	
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    
+    @Column(name = "usuario_id", nullable = false)
+    private Integer usuarioId;
+    
+    @Column(name = "libro_id", nullable = false)
+    private Long libroId;
+    
+    @Column(name = "fecha_acceso")
+    private LocalDateTime fechaAcceso = LocalDateTime.now();
+
+}

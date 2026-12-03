@@ -1,0 +1,56 @@
+package com.biblioteca.biblioteca_digital.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.biblioteca.biblioteca_digital.model.Usuario;
+import com.biblioteca.biblioteca_digital.service.FavoritoService;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/api/favoritos")
+@RequiredArgsConstructor
+public class FavoritoController {
+	
+	private final FavoritoService favoritoService;
+	
+	@PostMapping
+    public ResponseEntity<?> agregar(@RequestParam Integer libroId,
+                                     Authentication authentication) {
+
+        Integer usuarioId = ((Usuario) authentication.getPrincipal()).getId();
+
+        favoritoService.agregarFavorito(libroId, usuarioId);
+
+        return ResponseEntity.ok("Agregado a favoritos");
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminar(@PathVariable Integer id,
+                                      Authentication authentication) {
+
+        Integer usuarioId = ((Usuario) authentication.getPrincipal()).getId();
+
+        favoritoService.eliminarFavorito(id, usuarioId);
+
+        return ResponseEntity.ok("Eliminado de favoritos");
+    }
+
+    @GetMapping("/mios")
+    public ResponseEntity<?> misFavoritos(Authentication authentication) {
+
+        Integer usuarioId = ((Usuario) authentication.getPrincipal()).getId();
+
+        return ResponseEntity.ok(favoritoService.listarMisFavoritos(usuarioId));
+    }
+	
+
+}

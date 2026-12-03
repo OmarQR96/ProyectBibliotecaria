@@ -1,0 +1,19 @@
+package com.biblioteca.biblioteca_digital.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class FavoritoDTO {
+	
+	private Integer id;
+    private Long libroId;
+    private String tituloLibro;
+    private String autorLibro;
+    private String portadaUrl;
+    private String tipoLibro;
+
+}

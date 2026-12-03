@@ -1,0 +1,81 @@
+package com.biblioteca.biblioteca_digital.serviceImplement;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Random;
+
+import org.springframework.stereotype.Service;
+
+import com.biblioteca.biblioteca_digital.dto.PagoRequestDTO;
+import com.biblioteca.biblioteca_digital.enums.EstadoPago;
+import com.biblioteca.biblioteca_digital.enums.EstadoSuscripcion;
+import com.biblioteca.biblioteca_digital.enums.MetodoPago;
+import com.biblioteca.biblioteca_digital.model.Pago;
+import com.biblioteca.biblioteca_digital.model.Suscripcion;
+import com.biblioteca.biblioteca_digital.model.Usuario;
+import com.biblioteca.biblioteca_digital.repository.PagoRepository;
+import com.biblioteca.biblioteca_digital.repository.SuscripcionRepository;
+import com.biblioteca.biblioteca_digital.service.PagoService;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class PagoServiceImpl implements PagoService{
+	
+	private final PagoRepository pagoRepository;
+    private final SuscripcionRepository suscripcionRepository;
+
+    private static final Double MONTO = 15.0;
+
+	@Override
+	public Pago procesarPago(PagoRequestDTO request, Usuario usuario) {
+		Pago pago = new Pago();
+        pago.setUsuario(usuario);
+        pago.setMonto(MONTO);
+        pago.setFechaPago(LocalDateTime.now());
+        pago.setMetodoPago(request.getMetodoPago());
+        pago.setCodigoOperacion("OP-" + new Random().nextInt(999999));
+
+        boolean aprobado = false;
+
+        if(request.getMetodoPago() == MetodoPago.BCP){
+            aprobado = request.getNumeroTarjeta().length() == 16;
+        }
+
+        if(request.getMetodoPago() == MetodoPago.YAPE){
+            aprobado = request.getCodigo().equals("123456");
+        }
+
+        pago.setEstado(aprobado ? EstadoPago.APROBADO : EstadoPago.RECHAZADO);
+        pagoRepository.save(pago);
+
+        if(aprobado){
+            activarSuscripcion(usuario);
+        }
+
+        return pago;
+    
+	}
+
+	private void activarSuscripcion(Usuario usuario) {
+		Suscripcion suscripcion = suscripcionRepository
+                .findByUsuarioId(usuario.getId())
+                .orElse(new Suscripcion());
+
+        suscripcion.setUsuario(usuario);
+        suscripcion.setFechaInicio(LocalDate.now());
+        suscripcion.setFechaFin(LocalDate.now().plusMonths(1));
+        suscripcion.setEstado(EstadoSuscripcion.ACTIVA);
+
+        suscripcionRepository.save(suscripcion);
+		
+	}
+
+	@Override
+	public byte[] generarComprobante(Long pagoId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

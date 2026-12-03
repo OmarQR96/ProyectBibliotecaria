@@ -1,0 +1,9 @@
+package com.biblioteca.biblioteca_digital.dto;
+
+public class SuscripcionNoActivaException extends RuntimeException {
+	
+	public SuscripcionNoActivaException(String mensaje) {
+        super(mensaje);
+    }
+
+}

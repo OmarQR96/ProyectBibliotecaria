@@ -1,0 +1,38 @@
+package com.biblioteca.biblioteca_digital.service;
+
+import org.springframework.stereotype.Service;
+
+import com.biblioteca.biblioteca_digital.dto.DashboardResponse;
+
+@Service
+public class DashboardService {
+	
+	@Override
+	public DashboardResponse obtenerMetricas() {
+
+	    long totalUsuarios = usuarioRepository.count();
+	    long activos = usuarioRepository.countByEstado("A");
+	    long inactivos = usuarioRepository.countByEstado("I");
+
+	    long admins = usuarioRepository.countByRole(Role.ADMIN);
+	    long librarians = usuarioRepository.countByRole(Role.LIBRARIAN);
+	    long readers = usuarioRepository.countByRole(Role.READER);
+
+	    long totalSubs = suscripcionRepository.count();
+	    long subsActivas = suscripcionRepository.countByEstado(EstadoSuscripcion.ACTIVA);
+	    long subsVencidas = suscripcionRepository.countByEstado(EstadoSuscripcion.VENCIDA);
+
+	    return new DashboardResponse(
+	            totalUsuarios,
+	            activos,
+	            inactivos,
+	            admins,
+	            librarians,
+	            readers,
+	            totalSubs,
+	            subsActivas,
+	            subsVencidas
+	    );
+	}
+
+}
