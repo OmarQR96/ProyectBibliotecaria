@@ -1,0 +1,339 @@
+.books-container {
+  padding: 100px 5% 40px;
+  color: white;
+}
+
+/* HEADER */
+.books-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.books-header h2 {
+  font-weight: 700;
+}
+
+.search-box input {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  width: 250px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+
+/* FORM ADMIN */
+
+.admin-form {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 40px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.form-grid input,
+.form-grid textarea,
+.form-grid select {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: rgb(132, 129, 129);
+}
+
+
+.form-buttons {
+  margin-top: 20px;
+}
+
+/* BOTONES */
+
+.btn-primary-modern {
+  background: linear-gradient(135deg, #42a5f5, #7e57c2);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.btn-primary-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(66,165,245,0.4);
+}
+
+.btn-secondary-modern {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 999px;
+  color: white;
+}
+
+/* GRID LIBROS */
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+
+.book-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+.book-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.book-content {
+  padding: 15px;
+}
+
+.author {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* BADGES */
+
+.badge-modern {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+
+.badge-modern.free {
+  background: #2e7d32;
+}
+
+.badge-modern.premium {
+  background: #f9a825;
+  color: black;
+}
+
+/* ACTIONS */
+
+.card-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-read,
+.btn-edit,
+.btn-delete {
+  border: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-read {
+  background: #42a5f5;
+  color: white;
+}
+
+.btn-edit {
+  background: #ffb300;
+}
+
+.btn-delete {
+  background: #e53935;
+  color: white;
+}
+
+.btn-read:hover,
+.btn-edit:hover,
+.btn-delete:hover {
+  transform: translateY(-2px);
+}
+
+////
+/// /* ========================= */
+/* BOTÓN AGREGAR */
+/* ========================= */
+
+.add-book-container {
+  margin-bottom: 30px;
+}
+
+.btn-add-book {
+  background: linear-gradient(135deg, #42a5f5, #7e57c2);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-add-book:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(66,165,245,0.4);
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-container {
+  background: rgba(25,25,25,0.95);
+  width: 90%;
+  max-width: 600px;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  animation: slideUp 0.25s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Animaciones */
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0 }
+  to { transform: translateY(0); opacity: 1 }
+}
+
+/* CONTENEDOR GENERAL DE FILTROS */
+.filters-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ========================= */
+/* FILTRO MODERNO ESTILIZADO */
+/* ========================= */
+
+.filter-box-modern {
+  position: relative;
+  display: inline-block;
+}
+
+.filter-box-modern select {
+  appearance: none; /* Quita estilo nativo */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+  padding: 10px 45px 10px 18px; /* espacio para la flecha */
+  border-radius: 999px; /* estilo pill */
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-width: 220px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Flecha personalizada */
+.filter-box-modern::after {
+  content: "⌄";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 14px;
+  color: white;
+}
+
+/* Hover */
+.filter-box-modern select:hover {
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 6px 20px rgba(66,165,245,0.3);
+}
+
+/* Focus */
+.filter-box-modern select:focus {
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.3);
+}
+
+/* Opciones del select */
+.filter-box-modern select option {
+  background: #1a1a1a;
+  color: white;
+}
+
+/* Para el contenedor de filtros juntos */
+.filters-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}

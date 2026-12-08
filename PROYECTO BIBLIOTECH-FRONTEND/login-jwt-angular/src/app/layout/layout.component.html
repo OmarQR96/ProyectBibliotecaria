@@ -1,0 +1,45 @@
+<nav class="modern-navbar fixed-top">
+
+  <div class="navbar-container">
+
+    <div class="logo" routerLink="/">
+      Biblioteca Digital
+    </div>
+
+    <div class="nav-links" *ngIf="usuario">
+
+      <!-- ADMIN -->
+      <ng-container *ngIf="usuario.role === 'ADMIN'">
+        <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/admin/usuarios" routerLinkActive="active">Usuarios</a>
+        <a routerLink="/libros" routerLinkActive="active">Gestionar Libros</a>
+        <a routerLink="/categorias" routerLinkActive="active">Categorías</a>
+      </ng-container>
+
+      <!-- LIBRARIAN -->
+      <ng-container *ngIf="usuario.role === 'LIBRARIAN'">
+        <a routerLink="/libros" routerLinkActive="active">Gestionar Libros</a>
+        <a routerLink="/categorias" routerLinkActive="active">Categorías</a>
+      </ng-container>
+
+      <!-- READER -->
+      <ng-container *ngIf="usuario.role === 'READER'">
+        <a routerLink="/libros" routerLinkActive="active">Catálogo</a>
+        <a routerLink="/suscripciones" routerLinkActive="active">Suscripción</a>
+      </ng-container>
+
+      <a routerLink="/perfil" routerLinkActive="active">Perfil</a>
+
+      <button class="logout-btn" (click)="logout()">
+        Cerrar sesión
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>

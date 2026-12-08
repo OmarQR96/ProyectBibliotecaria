@@ -1,0 +1,49 @@
+<div class="profile-page">
+
+  <div class="profile-card">
+
+    <h3>Perfil del Usuario</h3>
+
+    <!-- LOADER -->
+    <div *ngIf="cargando" class="loader-container">
+      <div class="loader"></div>
+      <p>Cargando información...</p>
+    </div>
+
+    <!-- INFO USUARIO -->
+    <div *ngIf="!cargando && usuario" class="profile-info">
+
+      <div class="info-item">
+        <span class="label">Nombre</span>
+        <span class="value">{{ usuario.nombre }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="label">Email</span>
+        <span class="value">{{ usuario.email }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="label">Estado</span>
+        <span class="status-badge"
+              [ngClass]="usuario.estado === 'A' ? 'active' : 'inactive'">
+          {{ usuario.estado === 'A' ? 'Activo' : 'Inactivo' }}
+        </span>
+      </div>
+
+    </div>
+
+    <!-- ERROR -->
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <!-- BOTÓN LOGOUT -->
+    <button class="logout-btn"
+            (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+
+  </div>
+
+</div>

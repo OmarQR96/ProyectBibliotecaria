@@ -1,0 +1,86 @@
+<div class="categories-container">
+
+  <div class="categories-header">
+    <h2>Categorías</h2>
+
+    <button *ngIf="puedeEditar()"
+            class="btn-new"
+            (click)="abrirModal()">
+      + Nueva Categoría
+    </button>
+  </div>
+
+  <!-- TABLA -->
+  <div class="table-wrapper">
+
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th *ngIf="puedeEditar()" class="text-center">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let cat of categorias">
+          <td>{{ cat.id }}</td>
+          <td>{{ cat.nombre }}</td>
+          <td class="descripcion">{{ cat.descripcion }}</td>
+
+          <td *ngIf="puedeEditar()" class="text-center">
+            <button class="action-btn edit"
+                    (click)="editar(cat)">
+              Editar
+            </button>
+
+            <button class="action-btn delete"
+                    (click)="eliminar(cat.id)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay"
+     *ngIf="mostrarModal"
+     (click)="cerrarModal()">
+
+  <div class="modal-container"
+       (click)="$event.stopPropagation()">
+
+    <h3>{{ editando ? 'Editar Categoría' : 'Nueva Categoría' }}</h3>
+
+    <input
+      type="text"
+      placeholder="Nombre"
+      [(ngModel)]="nuevaCategoria.nombre">
+
+    <textarea
+      placeholder="Descripción"
+      [(ngModel)]="nuevaCategoria.descripcion">
+    </textarea>
+
+    <div class="modal-actions">
+      <button class="btn-primary"
+              (click)="guardar()">
+        {{ editando ? 'Actualizar' : 'Crear' }}
+      </button>
+
+      <button class="btn-secondary"
+              (click)="cerrarModal()">
+        Cancelar
+      </button>
+    </div>
+
+  </div>
+
+</div>

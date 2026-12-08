@@ -1,0 +1,82 @@
+<div class="form-page">
+
+  <div class="form-card">
+
+    <div class="form-header">
+      <h2>Crear Librarian</h2>
+      <p>Registrar nuevo bibliotecario en el sistema</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="crear()">
+
+      <!-- NOMBRE -->
+      <div class="form-group">
+        <label>Nombre</label>
+        <input
+          type="text"
+          formControlName="nombre"
+          placeholder="Ingrese el nombre"
+          [ngClass]="{'invalid': form.get('nombre')?.invalid && form.get('nombre')?.touched}"
+        />
+        <small *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+          El nombre es obligatorio
+        </small>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <label>Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Ingrese el email"
+          [ngClass]="{'invalid': form.get('email')?.invalid && form.get('email')?.touched}"
+        />
+
+        <small *ngIf="form.get('email')?.errors?.['required'] && form.get('email')?.touched">
+          El email es obligatorio
+        </small>
+
+        <small *ngIf="form.get('email')?.errors?.['email'] && form.get('email')?.touched">
+          Email inválido
+        </small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          placeholder="Ingrese la contraseña"
+          [ngClass]="{'invalid': form.get('password')?.invalid && form.get('password')?.touched}"
+        />
+        <small *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          La contraseña es obligatoria
+        </small>
+      </div>
+
+      <!-- BOTONES -->
+      <div class="actions">
+        <button type="submit"
+                class="btn-primary"
+                [disabled]="form.invalid">
+          Guardar
+        </button>
+
+        <button type="button"
+                class="btn-secondary"
+                routerLink="/admin/usuarios">
+          Cancelar
+        </button>
+      </div>
+
+    </form>
+
+    <p class="mensaje" *ngIf="mensaje">
+      {{ mensaje }}
+    </p>
+
+  </div>
+
+</div>

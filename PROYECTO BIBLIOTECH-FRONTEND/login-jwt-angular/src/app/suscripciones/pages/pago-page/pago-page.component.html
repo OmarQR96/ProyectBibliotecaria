@@ -1,0 +1,73 @@
+<div class="checkout-page">
+
+  <div class="checkout-card">
+
+    <h2>Realizar Pago</h2>
+
+    <!-- RESUMEN -->
+    <div class="payment-summary">
+      <span>Plan Premium</span>
+      <strong>S/ 15.00</strong>
+    </div>
+
+    <!-- MÉTODOS -->
+    <div class="payment-methods">
+
+      <div class="method-card"
+           [ngClass]="{selected: metodoSeleccionado === MetodoPago.BCP}"
+           (click)="metodoSeleccionado = MetodoPago.BCP">
+
+        <div class="radio"></div>
+        <span>Tarjeta BCP</span>
+      </div>
+
+      <div class="method-card"
+           [ngClass]="{selected: metodoSeleccionado === MetodoPago.YAPE}"
+           (click)="metodoSeleccionado = MetodoPago.YAPE">
+
+        <div class="radio"></div>
+        <span>Yape</span>
+      </div>
+
+    </div>
+
+    <!-- FORM TARJETA -->
+    <div *ngIf="metodoSeleccionado === MetodoPago.BCP"
+         class="payment-form">
+
+      <input placeholder="Número de tarjeta"
+             [(ngModel)]="request.numeroTarjeta">
+
+      <input placeholder="Titular"
+             [(ngModel)]="request.titular">
+
+      <div class="row">
+        <input placeholder="Fecha Exp (MM/AA)"
+               [(ngModel)]="request.fechaExp">
+
+        <input placeholder="CVV"
+               [(ngModel)]="request.cvv">
+      </div>
+
+    </div>
+
+    <!-- FORM YAPE -->
+    <div *ngIf="metodoSeleccionado === MetodoPago.YAPE"
+         class="payment-form">
+
+      <input placeholder="Número de celular"
+             [(ngModel)]="request.celular">
+
+      <input placeholder="Código de confirmación (123456)"
+             [(ngModel)]="request.codigo">
+    </div>
+
+    <!-- BOTÓN -->
+    <button class="pay-btn"
+            (click)="pagar()">
+      Pagar S/ 15.00
+    </button>
+
+  </div>
+
+</div>

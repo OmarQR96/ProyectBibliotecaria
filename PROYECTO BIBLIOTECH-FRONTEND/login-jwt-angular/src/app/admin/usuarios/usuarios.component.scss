@@ -1,0 +1,155 @@
+.users-container {
+  padding: 100px 5% 40px;
+  color: white;
+}
+
+.users-header {
+  margin-bottom: 30px;
+}
+
+.users-header h2 {
+  font-weight: 700;
+}
+
+/* TABLE WRAPPER */
+
+.table-wrapper {
+  overflow-x: auto;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  padding: 20px;
+}
+
+/* TABLE */
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modern-table thead th {
+  text-align: left;
+  padding: 15px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.modern-table tbody td {
+  padding: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.modern-table tbody tr {
+  transition: 0.3s ease;
+}
+
+.modern-table tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* EMAIL */
+
+.email {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ROLE SELECT */
+
+.role-select {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: rgb(18, 17, 17);
+  cursor: pointer;
+}
+
+/* STATUS BADGE */
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+.status-badge.inactive {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+}
+
+/* ACTION BUTTON */
+
+.action-btn {
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.action-btn.activate {
+  background: #4caf50;
+  color: white;
+}
+
+.action-btn.deactivate {
+  background: #f44336;
+  color: white;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.create-btn {
+  background: linear-gradient(135deg, #42a5f5, #1e88e5);
+  border: none;
+  padding: 12px 22px;
+  border-radius: 14px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(30, 136, 229, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hover */
+.create-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(30, 136, 229, 0.4);
+}
+
+/* Click */
+.create-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 15px rgba(30, 136, 229, 0.3);
+}
+
+/* Opcional: versión glass alternativa */
+/*
+.create-btn {
+  background: rgba(66, 165, 245, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(66,165,245,0.4);
+}
+*/

@@ -1,0 +1,68 @@
+<div class="users-container">
+
+  <div class="users-header">
+    <h2>Gestión de Usuarios</h2>
+    <div class="users-header">
+  <h2></h2>
+
+  <button class="create-btn" (click)="mostrarFormulario = true">
+  + Crear Librarian
+</button>
+
+<app-crear-librarian 
+  *ngIf="mostrarFormulario"
+  (cerrar)="mostrarFormulario = false">
+</app-crear-librarian>
+</div>
+  </div>
+
+  <div class="table-wrapper">
+
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Estado</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of usuarios">
+          <td>{{ u.nombre }}</td>
+          <td class="email">{{ u.email }}</td>
+
+          <td>
+            <select class="role-select"
+                    [(ngModel)]="u.role"
+                    (change)="cambiarRol(u, u.role)">
+              <option value="ADMIN">ADMIN</option>
+              <option value="LIBRARIAN">LIBRARIAN</option>
+              <option value="READER">READER</option>
+            </select>
+          </td>
+
+          <td>
+            <span class="status-badge"
+                  [ngClass]="u.estado === 'A' ? 'active' : 'inactive'">
+              {{ u.estado === 'A' ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+
+          <td class="text-center">
+            <button class="action-btn"
+                    [ngClass]="u.estado === 'A' ? 'deactivate' : 'activate'"
+                    (click)="cambiarEstado(u)">
+              {{ u.estado === 'A' ? 'Desactivar' : 'Activar' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

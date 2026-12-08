@@ -1,0 +1,132 @@
+<div class="books-container">
+
+  <div class="books-header">
+    <h2></h2>
+    
+
+    <div class="search-box">
+      <input type="text"
+             placeholder="Buscar libro..."
+             [(ngModel)]="busqueda"
+             (input)="buscar()">
+    </div>
+  </div>
+
+  <!-- BOTÓN AGREGAR (solo admin/librarian) -->
+<div *ngIf="puedeEditar()" class="add-book-container">
+  <button class="btn-add-book" (click)="abrirModal()">
+    + Agregar Libro
+  </button>
+</div>
+
+  <!-- LISTADO -->
+  <div class="books-grid">
+
+    <div class="book-card"
+         *ngFor="let libro of libros">
+
+      <div class="book-image">
+        <img [src]="'http://localhost:8087' + libro.portadaUrl">
+      </div>
+
+      <div class="book-content">
+        <h5>{{ libro.titulo }}</h5>
+        <p class="author">{{ libro.autor }}</p>
+
+        <span class="badge-modern"
+              [ngClass]="{
+                'free': libro.tipo === 'GRATUITO',
+                'premium': libro.tipo === 'PREMIUM'
+              }">
+          {{ libro.tipo }}
+        </span>
+
+        <div class="card-actions">
+
+          <button class="btn-read"
+                  (click)="leer(libro)">
+            Leer
+          </button>
+
+          <button *ngIf="puedeEditar()"
+                  class="btn-edit"
+                  (click)="editar(libro)">
+            Editar
+          </button>
+
+          <button *ngIf="puedeEditar()"
+                  class="btn-delete"
+                  (click)="eliminar(libro.id)">
+            Eliminar
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay"
+     *ngIf="mostrarModal"
+     (click)="cerrarModal()">
+
+  <div class="modal-container"
+     (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>{{ editando ? 'Editar Libro' : 'Agregar Libro' }}</h3>
+      <button class="close-btn" (click)="cerrarModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="form-grid">
+
+        <input name="titulo" placeholder="Título"
+       [(ngModel)]="nuevoLibro.titulo"
+       autofocus>
+
+        <input placeholder="Autor"
+               [(ngModel)]="nuevoLibro.autor">
+
+        <textarea placeholder="Descripción"
+                  [(ngModel)]="nuevoLibro.descripcion">
+        </textarea>
+
+        <select [(ngModel)]="nuevoLibro.tipo">
+          <option value="GRATUITO">Gratuito</option>
+          <option value="PREMIUM">Premium</option>
+        </select>
+
+        <select [(ngModel)]="nuevoLibro.categoria">
+  <option *ngFor="let cat of categorias"
+          [ngValue]="cat">
+    {{ cat.nombre }}
+  </option>
+</select>
+
+        <input type="file" (change)="onFileChange($event, 'portada')" accept="image/*" />
+        <input type="file" (change)="onFileChange($event, 'archivo')" accept="application/pdf" />
+
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-primary-modern" (click)="guardar()">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+
+      <button class="btn-secondary-modern" (click)="cerrarModal()">
+        Cancelar
+      </button>
+    </div>
+
+  </div>
+
+</div>

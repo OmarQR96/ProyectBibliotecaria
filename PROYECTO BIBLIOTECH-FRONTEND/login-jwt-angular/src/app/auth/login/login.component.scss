@@ -1,0 +1,77 @@
+:host {
+display: block;
+height: 100vh;
+background-image: url('/assets/fondo1.png');
+background-size: cover;
+background-position: center;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 38px;
+  right: 10px;
+  color: #ccc;
+  z-index: 2;
+  cursor: pointer;
+}
+
+
+.login-wrapper {
+width: 100%;
+max-width: 420px;
+padding: 2rem;
+}
+
+.login-box {
+background-color: rgba(0, 0, 0, 0.75);
+border-radius: 12px;
+padding: 2rem;
+box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+.login-title {
+color: #ffffff;
+font-size: 1rem;
+font-weight: 600;
+margin-bottom: 1rem;
+
+
+}
+.login1 {
+color: #ffffff;
+font-size: 1.3rem;
+font-weight: 600;
+margin-bottom: 1rem;
+line-height: 1.6;
+}
+
+.input-icon {
+position: absolute;
+top: 38px;
+left: 10px;
+color: #0d0d0d;
+z-index: 2;
+}
+
+.input-field {
+padding-left: 35px;
+background-color: rgba(255,255,255,0.1) ;
+border: 1px solid #ccc;
+color: #fff;
+}
+
+.input-field::placeholder {
+color: #bbb;
+}
+
+.form-label {
+margin-bottom: 0.25rem;
+font-weight: 500;
+}
+
+.invalid-feedback {
+color: #f8d7da;
+}

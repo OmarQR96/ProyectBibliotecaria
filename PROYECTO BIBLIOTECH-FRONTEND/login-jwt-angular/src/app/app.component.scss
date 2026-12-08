@@ -1,0 +1,116 @@
+/* ========================= */
+/* NAVBAR FIJO SUPERIOR */
+/* ========================= */
+
+.custom-navbar {
+  height: 56px;
+  padding: 0 1rem;
+  background: rgba(84, 80, 80, 0.562);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  z-index: 1050;
+}
+
+/* Espacio para que el contenido no quede debajo del navbar */
+body {
+  padding-top: 56px;
+}
+
+.main-content {
+  padding-top: 1rem;
+}
+
+/* ========================= */
+/* LOGO */
+/* ========================= */
+
+.navbar-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.05);
+}
+
+/* ========================= */
+/* SWEET ALERT PERSONALIZADO */
+/* ========================= */
+
+.custom-swal-popup {
+  width: 480px !important;
+  max-width: 90vw;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 2rem 1.5rem;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.custom-swal-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: 'Segoe UI', sans-serif;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+.custom-swal-confirm {
+  background: rgba(27, 94, 32, 0.15) !important;
+  border: 1px solid #1b5e20 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  border-radius: 12px !important;
+  padding: 10px 30px !important;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 10px rgba(27, 94, 32, 0.25);
+}
+
+.custom-swal-confirm:hover {
+  background: rgba(27, 94, 32, 0.3) !important;
+  color: #e0f2f1 !important;
+  border-color: #1b5e20 !important;
+  box-shadow: 0 0 15px rgba(27, 94, 32, 0.4);
+}
+
+.custom-swal-cancel {
+  background: rgba(123, 31, 36, 0.15) !important;
+  border: 1px solid #7b1f24 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  border-radius: 12px !important;
+  padding: 10px 30px !important;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 10px rgba(123, 31, 36, 0.25);
+}
+
+.custom-swal-cancel:hover {
+  background: rgba(123, 31, 36, 0.3) !important;
+  color: #ffebee !important;
+  border-color: #7b1f24 !important;
+  box-shadow: 0 0 15px rgba(123, 31, 36, 0.4);
+}
+
+.app-background {
+  min-height: 100vh;
+  background: url('/assets/imagen3.png') no-repeat center center fixed;
+  background-size: cover;
+}
+/* Oscurecer ligeramente para mejor contraste */
+.app-background::before,
+.login-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}

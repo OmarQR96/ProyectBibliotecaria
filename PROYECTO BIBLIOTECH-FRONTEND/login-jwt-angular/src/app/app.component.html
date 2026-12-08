@@ -1,0 +1,31 @@
+<div [ngClass]="{ 
+      'app-background': !isLoginPage,
+      'login-background': isLoginPage 
+    }">
+
+  <!-- Navbar solo si NO es login -->
+  <nav *ngIf="!isLoginPage" 
+       class="navbar navbar-expand-lg navbar-light custom-navbar fixed-top">
+
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" routerLink="/">
+        <img src="../assets/logo.png" 
+             alt="MiApp Logo" 
+             class="navbar-logo">
+      </a>
+
+      <div class="d-flex ms-auto">
+        <button *ngIf="authService.isLoggedIn()" 
+                class="btn btn-sm btn-outline-danger" 
+                (click)="logout()">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

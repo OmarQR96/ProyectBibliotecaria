@@ -1,0 +1,76 @@
+<div class="dashboard-container" *ngIf="metrics">
+
+  <div class="dashboard-header">
+    <h2>Panel Administrador</h2>
+    <p class="subtitle">Resumen general del sistema</p>
+  </div>
+
+  <div class="metrics-grid">
+
+    <div class="metric-card users">
+      <div class="metric-icon">👥</div>
+      <div class="metric-info">
+        <h4>Total Usuarios</h4>
+        <p>{{ metrics.totalUsuarios }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card active">
+      <div class="metric-icon">✅</div>
+      <div class="metric-info">
+        <h4>Usuarios Activos</h4>
+        <p>{{ metrics.usuariosActivos }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card inactive">
+      <div class="metric-icon">❌</div>
+      <div class="metric-info">
+        <h4>Usuarios Inactivos</h4>
+        <p>{{ metrics.usuariosInactivos }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card admin">
+      <div class="metric-icon">🛡️</div>
+      <div class="metric-info">
+        <h4>Admins</h4>
+        <p>{{ metrics.totalAdmins }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card librarian">
+      <div class="metric-icon">📚</div>
+      <div class="metric-info">
+        <h4>Librarians</h4>
+        <p>{{ metrics.totalLibrarians }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card reader">
+      <div class="metric-icon">👤</div>
+      <div class="metric-info">
+        <h4>Readers</h4>
+        <p>{{ metrics.totalReaders }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card subscription-active">
+      <div class="metric-icon">💳</div>
+      <div class="metric-info">
+        <h4>Suscripciones Activas</h4>
+        <p>{{ metrics.suscripcionesActivas }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card subscription-expired">
+      <div class="metric-icon">⏳</div>
+      <div class="metric-info">
+        <h4>Suscripciones Vencidas</h4>
+        <p>{{ metrics.suscripcionesVencidas }}</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
